@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Event Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Event Management System</h1>
+    <div id="session-info"></div>
+  </header>
+
+  <main id="app">
+    <!-- Login Screen -->
+    <section id="login-screen" class="screen active">
+      <div class="card">
+        <h2>Login</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required />
+          </div>
+          <fieldset class="form-group">
+            <legend>Role</legend>
+            <label>
+              <input type="radio" name="role" value="admin" checked />
+              Admin
+            </label>
+            <label>
+              <input type="radio" name="role" value="user" />
+              User
+            </label>
+          </fieldset>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Login</button>
+          </div>
+          <p class="hint">
+            Demo credentials: any username / password. Role is chosen above.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main Menu -->
+    <section id="main-menu-screen" class="screen">
+      <div class="card">
+        <h2>Main Menu</h2>
+        <nav class="menu">
+          <button id="menu-maintenance" class="btn">Maintenance (Admin)</button>
+          <button id="menu-reports" class="btn">Reports</button>
+          <button id="menu-transactions" class="btn">Transactions</button>
+        </nav>
+        <button id="logout-btn" class="btn secondary">Logout</button>
+      </div>
+    </section>
+
+    <!-- Maintenance Menu (Admin only) -->
+    <section id="maintenance-menu-screen" class="screen">
+      <div class="card">
+        <h2>Maintenance Menu (Admin Only)</h2>
+        <nav class="menu">
+          <button id="menu-add-membership" class="btn">Add Membership</button>
+          <button id="menu-update-membership" class="btn">Update Membership</button>
+        </nav>
+        <div class="screen-actions">
+          <button data-nav="main-menu-screen" class="btn secondary nav-back">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Membership Screen -->
+    <section id="add-membership-screen" class="screen">
+      <div class="card">
+        <h2>Add Membership</h2>
+        <form id="add-membership-form">
+          <div class="form-group">
+            <label for="add-member-name">Member Name</label>
+            <input type="text" id="add-member-name" required />
+          </div>
+          <div class="form-group">
+            <label for="add-member-email">Email</label>
+            <input type="email" id="add-member-email" required />
+          </div>
+          <div class="form-group">
+            <label for="add-member-phone">Phone</label>
+            <input type="tel" id="add-member-phone" required />
+          </div>
+          <fieldset class="form-group">
+            <legend>Membership Duration</legend>
+            <label>
+              <input type="radio" name="add-duration" value="6" checked />
+              6 Months
+            </label>
+            <label>
+              <input type="radio" name="add-duration" value="12" />
+              1 Year
+            </label>
+            <label>
+              <input type="radio" name="add-duration" value="24" />
+              2 Years
+            </label>
+          </fieldset>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="add-consent" required />
+              I confirm that the above details are correct.
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save Membership</button>
+            <button type="reset" class="btn secondary">Clear</button>
+          </div>
+        </form>
+        <div class="screen-actions">
+          <button data-nav="maintenance-menu-screen" class="btn secondary nav-back">Back to Maintenance Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Update Membership Screen -->
+    <section id="update-membership-screen" class="screen">
+      <div class="card">
+        <h2>Update Membership</h2>
+        <form id="update-membership-form">
+          <div class="form-group">
+            <label for="update-membership-number">Membership Number</label>
+            <input type="text" id="update-membership-number" required />
+          </div>
+          <button type="button" id="load-membership-btn" class="btn">Load Membership</button>
+          <hr />
+          <div id="update-fields" class="hidden">
+            <div class="form-group">
+              <label for="update-member-name">Member Name</label>
+              <input type="text" id="update-member-name" required />
+            </div>
+            <div class="form-group">
+              <label for="update-member-email">Email</label>
+              <input type="email" id="update-member-email" required />
+            </div>
+            <div class="form-group">
+              <label for="update-member-phone">Phone</label>
+              <input type="tel" id="update-member-phone" required />
+            </div>
+
+            <fieldset class="form-group">
+              <legend>Action</legend>
+              <label>
+                <input type="radio" name="update-action" value="extend" checked />
+                Extend Membership
+              </label>
+              <label>
+                <input type="radio" name="update-action" value="cancel" />
+                Cancel Membership
+              </label>
+            </fieldset>
+
+            <fieldset class="form-group" id="extend-options">
+              <legend>Extension Duration</legend>
+              <label>
+                <input type="radio" name="extend-duration" value="6" checked />
+                Extend by 6 Months
+              </label>
+              <label>
+                <input type="radio" name="extend-duration" value="12" />
+                Extend by 1 Year
+              </label>
+              <label>
+                <input type="radio" name="extend-duration" value="24" />
+                Extend by 2 Years
+              </label>
+            </fieldset>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="update-confirm" required />
+                I confirm that I want to apply this action.
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Update Membership</button>
+            </div>
+          </div>
+        </form>
+        <div class="screen-actions">
+          <button data-nav="maintenance-menu-screen" class="btn secondary nav-back">Back to Maintenance Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reports Screen -->
+    <section id="reports-screen" class="screen">
+      <div class="card">
+        <h2>Reports</h2>
+        <p>Sample reports screen (read-only access).</p>
+        <div class="form-group">
+          <label for="report-type">Report Type</label>
+          <select id="report-type">
+            <option value="members">Active Members</option>
+            <option value="expired">Expired Members</option>
+            <option value="cancelled">Cancelled Members</option>
+          </select>
+        </div>
+        <button id="generate-report-btn" class="btn primary">Generate Report</button>
+        <div id="report-output" class="list"></div>
+        <div class="screen-actions">
+          <button data-nav="main-menu-screen" class="btn secondary nav-back">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transactions Screen -->
+    <section id="transactions-screen" class="screen">
+      <div class="card">
+        <h2>Transactions</h2>
+        <p>Sample transactions screen.</p>
+        <form id="transaction-form">
+          <div class="form-group">
+            <label for="txn-membership-number">Membership Number</label>
+            <input type="text" id="txn-membership-number" required />
+          </div>
+          <fieldset class="form-group">
+            <legend>Transaction Type</legend>
+            <label>
+              <input type="radio" name="txn-type" value="payment" checked />
+              Payment
+            </label>
+            <label>
+              <input type="radio" name="txn-type" value="refund" />
+              Refund
+            </label>
+          </fieldset>
+          <div class="form-group">
+            <label for="txn-amount">Amount</label>
+            <input type="number" id="txn-amount" min="1" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="txn-confirm" required />
+              I confirm this transaction.
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Submit Transaction</button>
+          </div>
+        </form>
+        <div id="txn-list" class="list"></div>
+        <div class="screen-actions">
+          <button data-nav="main-menu-screen" class="btn secondary nav-back">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Event Management System &copy; 2026</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
